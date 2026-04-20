@@ -1,0 +1,74 @@
+<div class="modal fade" id="addPlanModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 450px">
+    <div class="modal-content modal-custom">
+      <div class="modal-header border-0">
+        <h5 class="modal-title fw-bold" id="planModalTitle">Add New Plan</h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="modal"
+        ></button>
+      </div>
+      <div class="modal-body px-4 pb-4">
+        <input type="hidden" id="planFormMode" value="add" />
+        <input type="hidden" id="editPlanId" value="" />
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Plan Name</label>
+          <input
+            type="text"
+            class="form-control"
+            id="planName"
+            placeholder="e.g. Standard"
+          />
+        </div>
+
+        <div
+          class="mb-3 d-flex align-items-center justify-content-between p-3 rounded-3"
+          style="
+            background: rgba(120, 130, 150, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+          "
+        >
+          <label class="form-label fw-semibold mb-0">Has Sub Categories</label>
+          <div class="form-check form-switch mb-0">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              role="switch"
+              id="planHasCategories"
+            />
+          </div>
+        </div>
+
+        <div
+          class="mb-3 d-flex align-items-center justify-content-between p-3 rounded-3"
+          style="
+            background: rgba(120, 130, 150, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+          "
+        >
+          <label class="form-label fw-semibold mb-0">Has Keywords</label>
+          <div class="form-check form-switch mb-0">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              role="switch"
+              id="planHasKeywords"
+            />
+          </div>
+        </div>
+
+        <div class="d-grid mt-4">
+          <button class="btn btn-primary-custom" id="savePlanBtn">
+            <span
+              id="savePlanSpinner"
+              class="spinner-border spinner-border-sm me-2 d-none"
+            ></span>
+            <span id="savePlanBtnText">Save Plan</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

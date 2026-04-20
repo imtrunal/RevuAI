@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Smart Review Generator</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="/css/card.css" />
+</head>
+
+<body>
+  <div class="bg-blur">
+    <span class="blur b1"></span> <span class="blur b2"></span>
+    <span class="blur b3"></span> <span class="blur b4"></span>
+  </div>
+
+  <div class="review-modal">
+    <div class="modal-inner">
+      <div class="modal-header-custom">
+        <h1>
+          <i class="fa-solid fa-ranking-star"></i>
+          Smart Review Generator
+        </h1>
+
+        <p>Craft authentic, tailored reviews in seconds.</p>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">
+          <i class="fa-solid fa-layer-group"></i>
+          Review Tone
+        </label>
+
+        <div class="custom-dropdown" id="toneDropdown">
+          <div class="dropdown-selected">
+            <div class="dropdown-left">
+              <i class="fa-solid fa-heart" id="selectedToneIcon"></i>
+              <span id="selectedTone">Warm & Genuine</span>
+            </div>
+
+            <button class="dropdown-toggle-btn">
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+          </div>
+
+          <div class="dropdown-options border-0">
+            <div class="dropdown-item active" data-value="Warm & Genuine">
+              <div class="item-left">
+                <i class="fa-solid fa-heart"></i>
+                Warm & Genuine
+              </div>
+              <i class="fa-solid fa-check check"></i>
+            </div>
+
+            <div class="dropdown-item" data-value="Enthusiastic">
+              <div class="item-left">
+                <i class="fa-solid fa-bolt"></i>
+                Enthusiastic
+              </div>
+              <i class="fa-solid fa-check check"></i>
+            </div>
+
+            <div class="dropdown-item" data-value="Balanced">
+              <div class="item-left">
+                <i class="fa-solid fa-scale-balanced"></i>
+                Balanced
+              </div>
+              <i class="fa-solid fa-check check"></i>
+            </div>
+
+            <div class="dropdown-item" data-value="Detailed">
+              <div class="item-left">
+                <i class="fa-solid fa-list"></i>
+                Detailed
+              </div>
+              <i class="fa-solid fa-check check"></i>
+            </div>
+
+            <div class="dropdown-item" data-value="Neutral">
+              <div class="item-left">
+                <i class="fa-solid fa-face-meh"></i>
+                Neutral
+              </div>
+              <i class="fa-solid fa-check check"></i>
+            </div>
+
+            <div class="dropdown-item" data-value="Professional">
+              <div class="item-left">
+                <i class="fa-solid fa-briefcase"></i>
+                Professional
+              </div>
+              <i class="fa-solid fa-check check"></i>
+            </div>
+
+            <div class="dropdown-item" data-value="Casual / Friendly">
+              <div class="item-left">
+                <i class="fa-solid fa-hand"></i>
+                Casual / Friendly
+              </div>
+              <i class="fa-solid fa-check check"></i>
+            </div>
+
+            <div class="dropdown-item" data-value="Constructive / Critical">
+              <div class="item-left">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                Constructive / Critical
+              </div>
+              <i class="fa-solid fa-check check"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <% if (user.planId && (user.planId.hasCategories || user.planId.hasKeywords)) { %>
+      <% if (user.planId.hasCategories) { %>
+      <div class="mb-3">
+        <label class="form-label">
+          <i class="fa-solid fa-tags"></i> Categories
+        </label>
+        <div class="custom-dropdown multi-dropdown" id="categoriesDropdown">
+          <div class="dropdown-selected">
+            <div class="dropdown-left">
+              <span id="selectedCategoriesText">Select Categories</span>
+            </div>
+            <button class="dropdown-toggle-btn">
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+          </div>
+          <div class="dropdown-options">
+            <% user.categories.forEach(function(category) { %>
+            <div class="dropdown-item multi-item" data-value="<%= category %>">
+              <div class="item-left">
+                <i class="fa-solid fa-tag"></i> <%= category %>
+              </div>
+              <i class="fa-solid fa-check check"></i>
+            </div>
+            <% }); %>
+          </div>
+        </div>
+      </div>
+      <% } %>
+
+      <% if (user.planId.hasKeywords) { %>
+
+      <div class="mb-3">
+        <label class="form-label">
+          <i class="fa-solid fa-key"></i> Keywords
+        </label>
+        <div class="custom-dropdown multi-dropdown" id="keywordsDropdown">
+          <div class="dropdown-selected">
+            <div class="dropdown-left">
+              <span id="selectedKeywordsText">Select keywords</span>
+            </div>
+            <button class="dropdown-toggle-btn">
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+          </div>
+          <div class="dropdown-options">
+            <% user.keywords.forEach(function(keyword) { %>
+            <div class="dropdown-item multi-item" data-value="<%= keyword %>">
+              <div class="item-left">
+                <i class="fa-solid fa-hashtag"></i> <%= keyword %>
+              </div>
+              <i class="fa-solid fa-check check"></i>
+            </div>
+            <% }); %>
+          </div>
+        </div>
+      </div>
+
+      <% } %>
+
+      <% } %>
+
+      <div class="mb-3">
+        <label class="form-label">
+          <i class="fa-solid fa-language"></i>
+          Review Language
+        </label>
+        <div class="custom-dropdown" id="languageDropdown">
+          <div class="dropdown-selected">
+            <div class="dropdown-left">
+              <!-- <i class="fa-solid fa-globe" id="selectedLanguageIcon"></i> -->
+              <span id="selectedLanguage"><%= user.languages[0] %></span>
+            </div>
+            <button class="dropdown-toggle-btn">
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+          </div>
+          <div class="dropdown-options border-0">
+            <% user.languages.forEach(function(lang) { %>
+            <div class="dropdown-item <%= lang === user.languages[0] ? 'active' : '' %>" data-value="<%= lang %>">
+              <div class="item-left">
+                <!-- <i class="fa-solid fa-globe"></i> -->
+                <%= lang %>
+              </div>
+              <i class="fa-solid fa-check check"></i>
+            </div>
+            <% }); %>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">
+          <i class="fa-solid fa-text-height"></i>
+          Review Length
+        </label>
+
+        <div class="length-tabs">
+          <input type="radio" name="reviewLength" id="lenShort" value="short" checked />
+          <input type="radio" name="reviewLength" id="lenMedium" value="medium" />
+          <input type="radio" name="reviewLength" id="lenLong" value="long" />
+
+          <div class="tab-slider"></div>
+
+          <label for="lenShort">Short</label>
+          <label for="lenMedium">Medium</label>
+          <label for="lenLong">Long</label>
+        </div>
+      </div>
+
+      <div class="progress mb-4">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+
+      <div class="rating-box text-center">
+        <h5>How would you rate our service?</h5>
+
+        <img id="emoji" src="/img/gif/emoji_2_0.gif" width="55" />
+
+        <p id="ratingText">Select rating</p>
+
+        <div class="stars">
+          <i class="fa fa-star star" data-value="1"></i>
+          <i class="fa fa-star star" data-value="2"></i>
+          <i class="fa fa-star star" data-value="3"></i>
+          <i class="fa fa-star star" data-value="4"></i>
+          <i class="fa fa-star star" data-value="5"></i>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <label class="form-label">
+          <i class="fa-solid fa-pen"></i>
+          Generated Review
+        </label>
+
+        <textarea id="reviewText" class="form-control" rows="5" placeholder="Write your review here or generate..."></textarea>
+      </div>
+
+      <div class="d-grid gap-3 mt-4">
+        <button class="btn btn-main" id="sendReview" disabled>
+          <i class="fa-regular fa-clipboard"></i>
+          Send Review
+        </button>
+
+        <button class="btn btn-main-outline" id="generateReview" disabled>
+          <i class="fa-solid fa-bolt"></i>
+          Generate Review
+        </button>
+      </div>
+    </div>
+  </div>
+  <div id="userData" data-user='<%- JSON.stringify(user) %>'' style="display:none;"></div>
+  <script src="/js/foryouCard.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Not Available</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --dot-purple-1: #7c3aed;
+        --dot-purple-2: #a78bfa;
+        --dot-blue-1: #2563eb;
+        --dot-cyan-1: #06b6d4;
+        --dot-pink-1: #ec4899;
+        --dot-orange-1: #f59e0b;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #f4f6fb;
+        font-family: 'Inter', sans-serif;
+        color: #1a1a2e;
+        text-align: center;
+        padding: 20px;
+        overflow: hidden;
+      }
+
+      @keyframes float {
+        0% {
+          transform: scale(1) translate(0, 0);
+        }
+        100% {
+          transform: scale(1.12) translate(20px, 20px);
+        }
+      }
+
+      .bg-blur {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .blur {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(80px);
+        opacity: 0.55;
+        animation: float 20s ease-in-out infinite alternate;
+      }
+
+      .b1 {
+        width: 420px;
+        height: 420px;
+        background: radial-gradient(
+          circle,
+          var(--dot-purple-1),
+          var(--dot-purple-2)
+        );
+        top: -120px;
+        left: -120px;
+      }
+
+      .b2 {
+        width: 520px;
+        height: 520px;
+        background: radial-gradient(
+          circle,
+          var(--dot-blue-1),
+          var(--dot-cyan-1)
+        );
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        opacity: 0.35;
+        animation-delay: -6s;
+      }
+
+      .b3 {
+        width: 380px;
+        height: 380px;
+        background: radial-gradient(
+          circle,
+          var(--dot-pink-1),
+          var(--dot-orange-1)
+        );
+        bottom: -100px;
+        right: -100px;
+        animation-delay: -12s;
+      }
+
+      .container {
+        position: relative;
+        z-index: 1;
+        max-width: 480px;
+        width: 100%;
+        background: #ffffff;
+        border: 1px solid #e8eaf0;
+        border-radius: 24px;
+        padding: 50px 40px;
+        box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
+      }
+
+      .icon-wrap {
+        width: 80px;
+        height: 80px;
+        background: rgba(255, 100, 100, 0.08);
+        border: 1px solid rgba(255, 100, 100, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 24px;
+        font-size: 34px;
+      }
+
+      .badge {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #e05252;
+        background: rgba(224, 82, 82, 0.08);
+        border: 1px solid rgba(224, 82, 82, 0.2);
+        border-radius: 20px;
+        padding: 4px 14px;
+        margin-bottom: 20px;
+      }
+
+      h1 {
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        line-height: 1.3;
+        color: #1a1a2e;
+      }
+
+      p {
+        font-size: 14px;
+        color: #6b7280;
+        line-height: 1.7;
+        margin-bottom: 32px;
+      }
+
+      .divider {
+        height: 1px;
+        background: #f0f1f5;
+        margin-bottom: 28px;
+      }
+
+      .contact-label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #9ca3af;
+        margin-bottom: 16px;
+      }
+
+      .contact-options {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .contact-btn {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 18px;
+        border-radius: 12px;
+        background: #f9fafb;
+        border: 1px solid #e8eaf0;
+        color: #1a1a2e;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        cursor: pointer;
+      }
+
+      .contact-btn:hover {
+        background: #f1f3f9;
+        border-color: #d1d5db;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      }
+
+      .contact-btn .btn-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        flex-shrink: 0;
+      }
+
+      .btn-icon.green {
+        background: rgba(67, 233, 123, 0.12);
+      }
+      .btn-icon.blue {
+        background: rgba(100, 149, 237, 0.12);
+      }
+      .btn-icon.orange {
+        background: rgba(255, 165, 0, 0.12);
+      }
+
+      .contact-btn .btn-text {
+        text-align: left;
+      }
+
+      .contact-btn .btn-text span {
+        display: block;
+        font-size: 11px;
+        color: #9ca3af;
+        font-weight: 400;
+        margin-top: 1px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-blur">
+      <span class="blur b1"></span>
+      <span class="blur b2"></span>
+      <span class="blur b3"></span>
+    </div>
+
+    <div class="container">
+      <div class="icon-wrap">🔒</div>
+
+      <div class="badge">Page Unavailable</div>
+
+      <h1><%= title %></h1>
+
+      <p><%= message %></p>
+
+      <div class="divider"></div>
+
+      <div class="contact-label">Contact the Admin</div>
+    </div>
+  </body>
+</html>

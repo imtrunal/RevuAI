@@ -1,0 +1,65 @@
+<div class="modal fade" id="viewUserModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content modal-custom">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          <i class="bi bi-person-lines-fill me-2"></i>User Details
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body" id="viewUserBody">
+
+        <div id="viewUserSpinner" class="text-center py-4">
+          <div class="spinner-border text-danger" role="status"></div>
+        </div>
+
+        <div id="viewUserContent" style="display:none;">
+
+          <div class="view-user-header mb-4">
+            <div class="view-avatar" id="viewAvatar"></div>
+            <div>
+              <h6 class="mb-0 fw-bold" id="viewCompanyName"></h6>
+              <small class="text-muted" id="viewMainCategory"></small>
+            </div>
+          </div>
+
+          <div class="detail-grid">
+            <div class="detail-item">
+              <span class="detail-label"><i class="bi bi-building me-1"></i>Company ID</span>
+              <code class="detail-value" id="viewCompanyId"></code>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label"><i class="bi bi-geo-alt me-1"></i>Place Key</span>
+              <span class="detail-value" id="viewPlaceKey"></span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label"><i class="bi bi-award me-1"></i>Plan</span>
+              <span class="detail-value">
+                <span class="plan-badge" id="viewPlan"></span>
+              </span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label"><i class="bi bi-tags me-1"></i>Categories</span>
+              <span class="detail-value" id="viewCategories"></span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label"><i class="bi bi-search me-1"></i>Keywords</span>
+              <span class="detail-value" id="viewKeywords"></span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-label"><i class="bi bi-translate"></i> Languages</span>
+              <span class="detail-value" id="viewLanguages"></span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

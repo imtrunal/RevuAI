@@ -1,0 +1,25 @@
+<div class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <i class="bi bi-shield-fill-check"></i>
+    <span>RG Admin</span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a
+      href="/dashboard"
+      class="nav-item <%= page === 'dashboard' ? 'active' : '' %>"
+    >
+      <i class="bi bi-grid-1x2-fill"></i>
+      <span>Dashboard</span>
+    </a>
+    <a href="/users" class="nav-item <%= page === 'users' ? 'active' : '' %>">
+      <i class="bi bi-people-fill"></i>
+      <span>Users</span>
+    </a>
+
+    <a href="/plans" class="nav-item <%= page === 'plans' ? 'active' : '' %>">
+      <i class="bi bi-patch-check-fill"></i>
+      <span>Plans</span>
+    </a>
+  </nav>
+</div>
